@@ -6,7 +6,6 @@ import java.awt.event.ActionEvent;
 
 public class PianoApp {
     private JFrame frame;
-    private JPanel mainPanel;
     private PianoPanel pianoPanel;
     private NotePanel notePanel;
     private SynthPanel synthPanel;
@@ -14,26 +13,34 @@ public class PianoApp {
     public PianoApp() {
         frame = new JFrame("Электронное фортепиано");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(800, 600);
+        frame.setSize(900, 600);
         frame.setLayout(new BorderLayout());
 
-        // Нотный стан сверху
         notePanel = new NotePanel();
         frame.add(notePanel, BorderLayout.NORTH);
 
-        // Основная панель с фортепиано
         pianoPanel = new PianoPanel(notePanel);
         frame.add(pianoPanel, BorderLayout.CENTER);
 
-        // Панель синтезатора (скрыта по умолчанию)
         synthPanel = new SynthPanel(notePanel);
         synthPanel.setVisible(false);
         frame.add(synthPanel, BorderLayout.CENTER);
 
-        // Переключатель режимов
+        JPanel bottomPanel = new JPanel(new FlowLayout());
+
         JButton switchButton = new JButton("Переключить режим");
         switchButton.addActionListener((ActionEvent e) -> switchMode());
-        frame.add(switchButton, BorderLayout.SOUTH);
+        bottomPanel.add(switchButton);
+
+        JButton playButton = new JButton("Воспроизвести мелодию");
+        playButton.addActionListener((ActionEvent e) -> notePanel.playMelody());
+        bottomPanel.add(playButton);
+
+        JButton recordButton = new JButton("Запись: Вкл/Выкл");
+        recordButton.addActionListener((ActionEvent e) -> pianoPanel.toggleRecording());
+        bottomPanel.add(recordButton);
+
+        frame.add(bottomPanel, BorderLayout.SOUTH);
 
         frame.setVisible(true);
     }
