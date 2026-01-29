@@ -1,4 +1,3 @@
-package piano;
 
 import javax.swing.*;
 import java.awt.*;
